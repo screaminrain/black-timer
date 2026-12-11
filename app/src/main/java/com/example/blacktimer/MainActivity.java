@@ -94,6 +94,14 @@ public class MainActivity extends Activity {
             }
         });
 
+        infoText.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                       int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                applyFit();
+            }
+        });
+
         rotateBtn = findViewById(R.id.rotate_btn);
         rotateBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { toggleOrientation(); }
@@ -123,15 +131,35 @@ public class MainActivity extends Activity {
 
     private void applyFit() {
         try {
-            int screenW = getResources().getDisplayMetrics().widthPixels;
-            int w = timerText.getWidth();
-            if (w <= 0 || w > screenW) w = screenW;
+            int viewW = timerText.getWidth();
+            int viewH = timerText.getHeight();
+            if (viewW <= 0 || viewH <= 0) return;
+            int w = viewW - timerText.getPaddingLeft() - timerText.getPaddingRight();
+            int h = viewH - timerText.getPaddingTop() - timerText.getPaddingBottom();
+            if (w <= 0 || h <= 0) return;
+            float density = getResources().getDisplayMetrics().density;
+            // 信息行悬浮在顶部、不参与布局；这里只按它的高度收紧字号上限，保证数字不被压住，
+            // 数字的垂直位置始终不变。
+            int topReserve = 0;
+            if (infoText != null && infoText.getVisibility() == View.VISIBLE) {
+                int infoBottom = infoText.getBottom();
+                if (infoBottom <= 0) infoBottom = (int) (60 * density);
+                topReserve = infoBottom + (int) (8 * density);
+            }
+            int centerY = timerText.getPaddingTop() + h / 2;
+            int maxHalf = Math.min(centerY - topReserve,
+                    timerText.getPaddingTop() + h - centerY);
+            if (maxHalf < 0) maxHalf = 0;
             String sample = "00:00.00";
             android.graphics.Paint paint = timerText.getPaint();
             paint.setTextSize(1000f);
             float measuredWidth = paint.measureText(sample);
             if (measuredWidth <= 0) return;
-            float targetPx = (w - 48f) / measuredWidth * 1000f;
+            android.graphics.Paint.FontMetrics fm = paint.getFontMetrics();
+            float lineHeight = fm.descent - fm.ascent;
+            float byWidth = (w - 48f) / measuredWidth * 1000f;
+            float byHeight = lineHeight > 0f ? (2f * maxHalf * 0.92f) / lineHeight * 1000f : byWidth;
+            float targetPx = Math.min(byWidth, byHeight);
             float sp = targetPx / getResources().getDisplayMetrics().scaledDensity;
             if (sp < 20f) sp = 20f;
             if (sp > 400f) sp = 400f;
@@ -240,6 +268,7 @@ public class MainActivity extends Activity {
         timerText.setVisibility(View.INVISIBLE);
         infoText.setText(String.format("挑战 %.2f 秒 · 点屏幕开始", targetMs / 1000.0));
         infoText.setVisibility(View.VISIBLE);
+        fitTextToScreen();
         updateAllButtonTexts();
         vibrate(15);
         Log.d(TAG, "enter TARGET " + targetMs + "ms");
@@ -259,6 +288,7 @@ public class MainActivity extends Activity {
 
     private void hideInfo() {
         if (infoText != null) infoText.setVisibility(View.GONE);
+        fitTextToScreen();
     }
 
     // ---------- 方向 ----------
@@ -299,6 +329,7 @@ public class MainActivity extends Activity {
                 infoText.setText(String.format("挑战 %.2fs    实际 %.2fs    偏差 %+.2fs",
                         targetMs / 1000.0, accumulated / 1000.0, dev / 1000.0));
                 infoText.setVisibility(View.VISIBLE);
+                fitTextToScreen();
                 mode = MODE_NORMAL;
                 updateAllButtonTexts();
                 vibrate(40);
@@ -320,6 +351,7 @@ public class MainActivity extends Activity {
                 timerText.setVisibility(View.INVISIBLE);
                 infoText.setText(String.format("挑战 %.2fs · 计时中…", targetMs / 1000.0));
                 infoText.setVisibility(View.VISIBLE);
+                fitTextToScreen();
                 vibrate(40);
             } else {
                 timerText.setVisibility(View.VISIBLE);
@@ -342,6 +374,7 @@ public class MainActivity extends Activity {
             timerText.setVisibility(View.INVISIBLE);
             infoText.setText(String.format("挑战 %.2f 秒 · 点屏幕开始", targetMs / 1000.0));
             infoText.setVisibility(View.VISIBLE);
+            fitTextToScreen();
         } else {
             timerText.setVisibility(View.VISIBLE);
             hideInfo();
