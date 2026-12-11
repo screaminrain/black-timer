@@ -19,7 +19,7 @@
 
 ### 构建
 - minSdk 24 / targetSdk 37
-- 使用 Android SDK build-tools + JDK，通过 uild.ps1 手动构建（aapt2 / d8 / zipalign / apksigner）
+- 使用 Android SDK build-tools + JDK，通过 build.ps1 手动构建（aapt2 / d8 / zipalign / apksigner）
 
 ### 下载
 见 [Releases](../../releases)。
@@ -38,7 +38,7 @@ A minimal black-screen stopwatch for Android: full-black screen, no clutter, big
 - **Rotate button** (bottom-right): landscape / portrait, auto-fit font size
 
 ### Build
-minSdk 24 / targetSdk 37. Built manually with Android SDK build-tools + JDK via uild.ps1.
+minSdk 24 / targetSdk 37. Built manually with Android SDK build-tools + JDK via build.ps1.
 
 ### Download
 See [Releases](../../releases).
