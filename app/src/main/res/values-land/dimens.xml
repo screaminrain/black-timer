@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 横屏：给底部三个按钮预留空间，避免数字被按钮压住 -->
+    <dimen name="timer_bottom_padding">56dp</dimen>
+    <!-- 横屏：刘海在侧边，信息行仍贴最顶部 -->
+    <dimen name="info_top_margin">16dp</dimen>
+</resources>
