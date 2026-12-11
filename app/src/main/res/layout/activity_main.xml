@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="#FF000000">
 
+    <!-- 数字始终在整屏（横屏扣除底部按钮区）内居中，信息行出现与否都不改变它的位置 -->
     <TextView
         android:id="@+id/timer_text"
         android:layout_width="match_parent"
@@ -15,14 +16,18 @@
         android:textSize="120sp"
         android:singleLine="true"
         android:includeFontPadding="false"
+        android:paddingBottom="@dimen/timer_bottom_padding"
         android:text="00:00.00" />
 
+    <!-- 信息行悬浮在最顶部，不占布局空间，不会把数字挤下去 -->
     <TextView
         android:id="@+id/info_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="140dp"
+        android:layout_marginTop="@dimen/info_top_margin"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:gravity="center"
         android:textColor="#CCFFFFFF"
         android:textSize="32sp"
