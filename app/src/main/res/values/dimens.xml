@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 竖屏：数字本身不占满高度，不需要给底部按钮留位置 -->
+    <dimen name="timer_bottom_padding">0dp</dimen>
+    <!-- 竖屏：信息行往下让开刘海/挖孔屏 -->
+    <dimen name="info_top_margin">64dp</dimen>
+</resources>
