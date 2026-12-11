@@ -34,8 +34,8 @@ $linkArgs = @(
     '--java', "$build\gen",
     '--min-sdk-version', $minSdk,
     '--target-sdk-version', $targetSdk,
-    '--version-code', '11',
-    '--version-name', '11.0',
+    '--version-code', '12',
+    '--version-name', '12.0',
     '--auto-add-overlay'
 )
 foreach ($f in $flats) { $linkArgs += '-R'; $linkArgs += $f }
